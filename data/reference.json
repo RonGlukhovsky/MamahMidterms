@@ -11,6 +11,8 @@
       "id": "instr",
       "name": "הוראות MIPS",
       "type": "table",
+      "math": false,
+      "_math": "התאים כאן מכילים $ של שמות רגיסטרים, לא נוסחאות. הדגל המפורש משתיק את אזהרת ה-build.",
       "columns": ["הוראה", "פורמט", "op/funct", "משמעות", "הערות"],
       "mono": [true, false, false, true, false],
       "rows": [
@@ -53,6 +55,8 @@
       "id": "regs",
       "name": "רגיסטרים",
       "type": "table",
+      "math": false,
+      "_math": "התאים כאן מכילים $ של שמות רגיסטרים, לא נוסחאות. הדגל המפורש משתיק את אזהרת ה-build.",
       "columns": ["שם", "מספר", "שימוש"],
       "mono": [true, false, false],
       "rows": [

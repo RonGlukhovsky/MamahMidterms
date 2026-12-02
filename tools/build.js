@@ -22,8 +22,20 @@ const D = JSON.parse(fs.readFileSync(DATA, 'utf8'));
 const R = fs.existsSync(REF) ? JSON.parse(fs.readFileSync(REF, 'utf8')) : null;
 if (R) {
   for (const s of R.sections || []) {
-    if (s.type === 'table' && (s.rows || []).some(r => r.length !== s.columns.length))
+    if (s.type !== 'table') continue;
+    if ((s.rows || []).some(r => r.length !== s.columns.length))
       die(`בדף העזר, בחלק "${s.name}" יש שורה שמספר התאים בה שונה ממספר העמודות (${s.columns.length}).`);
+    /* $ הוא גם מפריד נוסחה וגם תחילת שם רגיסטר באסמבלי, ולכן math הוא דגל
+       ולא ברירת מחדל. שתי האזהרות כאן תופסות את שני הכיוונים של הבלבול. */
+    const cells = (s.rows || []).flat();
+    const pairs = cells.filter(c => /\$[^$]+\$/.test(c)).length;
+    if (s.math === undefined && pairs)
+      console.warn(`אזהרה: בדף העזר, בחלק "${s.name}" יש ${pairs} תאים עם $...$ אבל אין "math": true — הם יוצגו כטקסט. הוסיפו את הדגל אם אלה נוסחאות, או "math": false אם זה תחביר וההודעה מיותרת.`);
+    if (s.math) {
+      const odd = cells.filter(c => (c.match(/\$/g) || []).length % 2).length;
+      if (odd)
+        console.warn(`אזהרה: בדף העזר, בחלק "${s.name}" יש ${odd} תאים עם מספר אי-זוגי של $ והחלק מסומן math — סביר שזה תחביר ולא נוסחה, והתוכן ייראה שבור.`);
+    }
   }
 }
 
