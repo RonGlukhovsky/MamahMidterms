@@ -1,0 +1,85 @@
+{
+  "_": "דף העזר שמחולק בבוחן, מוקלד כטקסט אמיתי כדי שיהיה אפשר לחפש בו. הקובץ אופציונלי — בלעדיו הכפתור בכותרת פשוט לא מופיע. אחרי שינוי: node tools/build.js",
+
+  "title": "דף הנוסחאות",
+  "button": "דף נוסחאות",
+  "note": "זהו דף העזר שמצורף לבוחן. השדות op, funct, rd, rs, rt, imm, address ו-shamt הם שדות בפורמט ההוראה. ה-PC מצביע תמיד על ההוראה הבאה (בדרך כלל 4 + כתובת ההוראה הנוכחית). M הוא הזיכרון הראשי, הממוען בבתים.",
+  "scans": ["reference/equations-1.png", "reference/equations-2.png"],
+
+  "sections": [
+    {
+      "id": "instr",
+      "name": "הוראות MIPS",
+      "type": "table",
+      "columns": ["הוראה", "פורמט", "op/funct", "משמעות", "הערות"],
+      "mono": [true, false, false, true, false],
+      "rows": [
+        ["add $rd, $rs, $rt", "R", "0/32", "$rd = $rs + $rt", "חיבור תוכן של שני רגיסטרים"],
+        ["sub $rd, $rs, $rt", "R", "0/34", "$rd = $rs - $rt", "חיסור תוכן של שני רגיסטרים"],
+        ["addi $rt, $rs, imm", "I", "8", "$rt = $rs + imm", "חיבור קבוע מסומן"],
+        ["addu $rd, $rs, $rt", "R", "0/33", "$rd = $rs + $rt", "ללא סימן, בלי גלישה"],
+        ["subu $rd, $rs, $rt", "R", "0/35", "$rd = $rs - $rt", "ללא סימן, בלי גלישה"],
+        ["addiu $rt, $rs, imm", "I", "9", "$rt = $rs + imm", "ללא סימן, בלי גלישה"],
+        ["mfc0 $rt, $rd", "R", "16", "$rt = $rd", "rd הוא רגיסטר של הקו-פרוססור, למשל epc, cause, status"],
+        ["mult $rs, $rt", "R", "0/24", "Hi, Lo = $rs * $rt", "מכפלה מסומנת של 64 ביט ב-Hi וב-Lo"],
+        ["multu $rs, $rt", "R", "0/25", "Hi, Lo = $rs * $rt", "מכפלה לא מסומנת של 64 ביט ב-Hi וב-Lo"],
+        ["div $rs, $rt", "R", "0/26", "Lo = $rs / $rt, Hi = $rs mod $rt", ""],
+        ["divu $rs, $rt", "R", "0/27", "Lo = $rs / $rt, Hi = $rs mod $rt", "ללא סימן"],
+        ["mfhi $rd", "R", "0/16", "$rd = Hi", "קריאת הערך של Hi"],
+        ["mflo $rd", "R", "0/18", "$rd = Lo", "קריאת הערך של Lo"],
+        ["and $rd, $rs, $rt", "R", "0/36", "$rd = $rs & $rt", "AND לוגי"],
+        ["or $rd, $rs, $rt", "R", "0/37", "$rd = $rs | $rt", "OR לוגי"],
+        ["andi $rt, $rs, imm", "I", "12", "$rt = $rs & imm", "AND לוגי עם קבוע לא מסומן"],
+        ["ori $rt, $rs, imm", "I", "13", "$rt = $rs | imm", "OR לוגי עם קבוע לא מסומן"],
+        ["sll $rd, $rs, shamt", "R", "0/0", "$rd = $rs << shamt", "הזזה לוגית שמאלה, נכנסים אפסים"],
+        ["srl $rd, $rs, shamt", "R", "0/2", "$rd = $rs >> shamt", "הזזה לוגית ימינה, נכנסים אפסים"],
+        ["lw $rt, imm($rs)", "I", "35", "$rt = M[$rs + imm]", "טעינת מילה מהזיכרון"],
+        ["sw $rt, imm($rs)", "I", "43", "M[$rs + imm] = $rt", "אחסון מילה בזיכרון"],
+        ["lbu $rt, imm($rs)", "I", "37", "$rt = M[$rs + imm]", "טעינת בית יחיד; ביטים 8–31 של $rt מתאפסים"],
+        ["sb $rt, imm($rs)", "I", "41", "M[$rs + imm] = $rt", "אחסון בית (ביטים 0–7 של $rt) בזיכרון"],
+        ["lui $rt, imm", "I", "15", "$rt = imm * 2^16", "טעינת קבוע לביטים 16–31 של הרגיסטר $rt"],
+        ["beq $rs, $rt, imm", "I", "4", "if($rs==$rt) PC = PC + imm", "ה-PC תמיד מצביע על ההוראה הבאה"],
+        ["bne $rs, $rt, imm", "I", "5", "if($rs!=$rt) PC = PC + imm", "ה-PC תמיד מצביע על ההוראה הבאה"],
+        ["slt $rd, $rs, $rt", "R", "0/42", "if($rs<$rt) $rd = 1; else $rd = 0", ""],
+        ["slti $rt, $rs, imm", "I", "10", "if($rs<imm) $rt = 1; else $rt = 0", ""],
+        ["sltu $rd, $rs, $rt", "R", "0/43", "if($rs<$rt) $rd = 1; else $rd = 0", "מספרים ללא סימן"],
+        ["sltiu $rt, $rs, imm", "I", "11", "if($rs<imm) $rt = 1; else $rt = 0", "מספרים ללא סימן"],
+        ["j destination", "J", "2", "PC = address*4", "address = destination/4"],
+        ["jal destination", "J", "3", "$ra = PC; PC = address*4", "קפיצה עם שמירת כתובת חזרה; address = destination/4"],
+        ["jr $rs", "R", "0/8", "PC = $rs", "קפיצה לכתובת השמורה ברגיסטר $rs"]
+      ]
+    },
+    {
+      "id": "regs",
+      "name": "רגיסטרים",
+      "type": "table",
+      "columns": ["שם", "מספר", "שימוש"],
+      "mono": [true, false, false],
+      "rows": [
+        ["$zero", "0", "הקבוע 0"],
+        ["$at", "1", "שמור לאסמבלר"],
+        ["$v0 – $v1", "2–3", "ערכי החזרה של פונקציות וחישובי ביניים"],
+        ["$a0 – $a3", "4–7", "ארגומנטים"],
+        ["$t0 – $t7", "8–15", "זמניים, באחריות הקורא לשמור (caller)"],
+        ["$s0 – $s7", "16–23", "זמניים, באחריות הפונקציה הנקראת לשמור"],
+        ["$t8 – $t9", "24–25", "זמניים, באחריות הקורא לשמור (caller)"],
+        ["$k0 – $k1", "26–27", "שמורים לגרעין מערכת ההפעלה"],
+        ["$gp", "28", "מצביע לאמצע בלוק של 64K במקטע הנתונים"],
+        ["$sp", "29", "מצביע המחסנית (ראש המחסנית)"],
+        ["$fp", "30", "מצביע המסגרת (תחילת המסגרת הנוכחית)"],
+        ["$ra", "31", "כתובת החזרה"],
+        ["Hi, Lo", "—", "תוצאות ביניים של mult ו-div"],
+        ["PC", "—", "כתובת ההוראה הבאה. אינו רגיסטר MIPS אמיתי, ומשמש רק להגדרת ההוראות"],
+        ["status", "—", "רגיסטר 12 בקו-פרוססור 0; מסכת פסיקות וביטי אפשור"],
+        ["cause", "—", "רגיסטר 13 בקו-פרוססור 0; סוג החריגה ופסיקות ממתינות"],
+        ["epc", "—", "רגיסטר 14 בקו-פרוססור 0; כתובת ההוראה שגרמה לחריגה"]
+      ]
+    },
+    {
+      "id": "syntax",
+      "name": "תחביר אסמבלר",
+      "type": "code",
+      "code": "                              # This is a comment\n        .data                 # Store following data in the data segment\nitems:                        # A label connected to the next address\n                              # in the current segment\n        .word 1, 2            # Stores values 1 and 2 in next two words\nhello:  .asciiz \"Hello\"       # Stores null-terminated string in memory\n        .text                 # Store following instructions in the text segment\nmain:   lw $t0, items($zero)  # Instruction that uses a label to address data"
+    }
+  ]
+}
